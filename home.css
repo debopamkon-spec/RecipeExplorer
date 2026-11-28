@@ -1,0 +1,105 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing: border-box;
+    font-family:"Roboto",monospace;
+}
+
+:root{
+    --color:rgb(44, 44, 44);
+    --card-color-cuisine:rgb(134, 191, 249);
+    --card-color-dish:rgb(17, 134, 134);
+    --font-headingx2:clamp(2rem,1.5rem+1.5vw,3rem);
+    --normal-font:clamp(1.5rem,1.0rem+0.75vw,2rem);   
+    --searchbar-width:max(80%,32px);
+    --gap:1.5rem;
+    --grid-paddings:1.5rem;
+}
+
+h2{
+    font:3rem;
+}
+
+#hero{
+    display:flex;
+    align-content:center;
+    justify-content:center;
+    background-color:var(--color);
+    font-size: var(--font-headingx2); 
+}
+
+#searchbar{
+    display:flex;
+    align-content:center;
+    justify-content:center;
+    margin:auto;
+    padding:20px;
+    min-height:80px;
+    width:var(--searchbar-width);
+   /*  width:min(10%,200px);
+    height:min(10%,200px); */
+}
+#searchbar input{
+    width:80%;
+}
+
+.dish-grid{/* change for sizing  desktop through media queries*/
+    display: grid;
+    padding:var(--grid-paddings);
+    grid-template-rows: repeat(auto-fill, minmax(220px, 1fr));
+    width:100%;
+   /*  grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); */
+    gap: var(--gap);
+    max-width: 1200px;
+    margin-inline: auto;
+}
+
+.dishcard{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 320px;
+  padding: 1rem;
+  background-color:aliceblue;
+}
+
+.cuisine-grid {
+  display: grid;
+  padding:var(--grid-paddings);
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--gap);
+  max-width: 1200px;
+  margin-inline: auto;
+}
+
+.cuisine {
+  min-height: 160px;
+  background:aliceblue;
+  width:100%;
+}
+
+
+.sub-heading{
+    display:flex;
+    flex-flow: column;
+    align-items: center;
+    padding:0.5rem;
+}
+
+main{
+    padding-bottom: 2rem;
+}
+
+footer{
+    display:flex;
+    flex-direction:column;
+    align-items: center;
+    justify-content: center;
+    font:var(--normal-font);
+}
+
+
+

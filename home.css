@@ -18,9 +18,14 @@
     --grid-paddings:1.5rem;
 }
 
+
 h2{
-    font:3rem;
+    display:flex;
+    justify-content: center;
+    font:3rem; 
 }
+
+
 
 #hero{
     display:flex;
@@ -54,6 +59,7 @@ h2{
     gap: var(--gap);
     max-width: 1200px;
     margin-inline: auto;
+    
 }
 
 .dishcard{
@@ -82,12 +88,7 @@ h2{
 }
 
 
-.sub-heading{
-    display:flex;
-    flex-flow: column;
-    align-items: center;
-    padding:0.5rem;
-}
+
 
 main{
     padding-bottom: 2rem;
@@ -99,6 +100,27 @@ footer{
     align-items: center;
     justify-content: center;
     font:var(--normal-font);
+}
+
+
+.dishcard{
+    display:flex;
+    justify-content: center;
+    font-family: 'Poppins';
+}
+
+.dishcard img{
+    border-radius:25%;
+    box-shadow:0 4px 4px 0.5px;
+}
+
+#status1{
+    text-align:center;
+}
+
+button{
+    display:flex;
+    align-items:center;
 }
 
 

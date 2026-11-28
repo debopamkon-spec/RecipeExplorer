@@ -7,6 +7,8 @@
     <title>RE-HOME</title>
   </head>
 
+  
+
     <body>
         <main>
 
@@ -16,52 +18,22 @@
        
         <form action="" method="get">
          <div id="searchbar">
-           <input type="text" name="Search" placeholder="Fill in a dish name">
+           <input type="text" name="Search" id="Search" placeholder="Fill in a dish name">
          </div>
+         <button type="submit">submit</button>
         </form>
+        
         
        
            <section id="Recommended" class="sub-heading">
-            <h2>Recommended Dishes</h2>
-             <div class="dish-grid">
-                <div class="dishcard" id="card1">
-                   <div class="heading">
-                    <p>s</p>
-                   </div>
-                   <div class="main-section">
-
-                   </div>
-                </div>
             
-                <div class="dishcard" id="card2">
-                   <div class="heading">
-                   </div>
-                   <div class="main-section"> 
-                   </div>
-                </div>
+            <h2 id="dish-title">Recommended Dishes</h2>
+             <p id="status1"></p>
+            <div class="dish-grid">
+            </div>
 
-                <div class="dishcard" id="card3">
-                    <div class="heading">
-                   </div>
-                   <div class="main-section"> 
-                   </div>
-                </div>
-
-                <div class="dishcard"id="card4">
-                    <div class="heading">
-                   </div>
-                   <div class="main-section"> 
-                   </div>
-                </div>
-
-                <div class="dishcard" id="card5">
-                    <div class="heading">
-                   </div>
-                   <div class="main-section"> 
-                   </div>
-                </div>
-                </div>
            </section>
+
            <section class="Favourite-Cuisines" class="sub-heading">
             <h2>Favourite Cuisines</h2>
             <div class="cuisine-grid">
@@ -85,5 +57,7 @@
             <a href="main.html">Support</a>
         </footer>
       </body>
+
+      <script src="search.js"></script>
     
 </html>

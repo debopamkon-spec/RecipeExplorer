@@ -1,12 +1,13 @@
 
 //store the api key
-const API='https://www.themealdb.com/api/json/v1/1'
+ const API='https://www.themealdb.com/api/json/v1/1';
 
 
 //grab the essential Ids
 const input=document.querySelector('input[name=Search]');
 const Form=document.querySelector('form');
 const grid=document.querySelector('.dish-grid');
+const image=document.querySelector('.icon');
 
 const status1=document.querySelector('#status1')
 const title=document.querySelector('#dish-title');
@@ -15,7 +16,7 @@ const title=document.querySelector('#dish-title');
 let timer=null;
 //to prevent pending old request while new request is made
 let controller=null;
-let recommended=null;
+
 
 async function fetchMeals(url)
 {
@@ -51,7 +52,8 @@ async function searchMeals(query){
         loadrecommended();
         console.log("working");//load your recommended
     }
-
+    else
+        {
     title.textContent='';
     status1.textContent=`searching for ${query}...`;
     
@@ -69,6 +71,7 @@ async function searchMeals(query){
         status1.textContent=`something went wrong`;
         console.log(err);
     }
+  }
 
 }
 
@@ -130,12 +133,13 @@ input.addEventListener('input', () => {
 
 
 
-Form.addEventListener('submit',(e)=>
+/* Form.addEventListener('submit',(e)=>
 {
     e.preventDefault();
     clearTimeout(timer);
+    if(input.value!='')
     searchMeals(input.value);
-});
+}); */
 
 
 loadrecommended();//show this by default

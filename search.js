@@ -107,7 +107,7 @@ function createCards(meal){
      heading.textContent = meal.strMeal;   //object property of meal name
 
      const link = document.createElement('a');
-     link.href = `main.html?id=${encodeURIComponent(meal.idMeal)}`;  //link based on meal id
+     link.href = `recipe.html?id=${encodeURIComponent(meal.idMeal)}`;  //link based on meal id
      link.textContent = 'View recipe';
      link.className = 'recipe-link';
 
@@ -130,7 +130,7 @@ input.addEventListener('input', () => {
 
 });
 
-
+loadrecommended();//show this by default
 
 
 /* Form.addEventListener('submit',(e)=>
@@ -142,7 +142,7 @@ input.addEventListener('input', () => {
 }); */
 
 
-loadrecommended();//show this by default
+
 
 
 

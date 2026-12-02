@@ -1,4 +1,6 @@
-const API="https://www.themealdb.com/api/json/v1/1";
+import {api} from "./configAuth.js"
+
+const API=api;
 
 const heading=document.querySelector('.recipe-heading');
 const region=document.querySelector('.recipe-region');

@@ -1,6 +1,10 @@
 
 //store the api key
- const API='https://www.themealdb.com/api/json/v1/1';
+import {api} from "./configAuth.js"
+import { supabase } from "./configAuth.js";
+
+const API=api;
+
 
 
 //grab the essential Ids
@@ -107,7 +111,21 @@ function createCards(meal){
      heading.textContent = meal.strMeal;   //object property of meal name
 
      const link = document.createElement('a');
-     link.href = `recipe.html?id=${encodeURIComponent(meal.idMeal)}`;  //link based on meal id
+     
+     link.addEventListener('click', async(e)=>
+     {
+        const{data :{session}}=await supabase.auth.getSession();
+        if(!session)
+          {
+            status1.textContent='User not logged in';
+            location.href=`login.html`;
+          }
+          else
+          {
+            location.href=`recipe.html?id=${encodeURIComponent(meal.idMeal)}`;
+          }
+     });
+       //link based on meal id
      link.textContent = 'View recipe';
      link.className = 'recipe-link';
 

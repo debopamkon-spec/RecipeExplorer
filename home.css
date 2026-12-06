@@ -91,8 +91,10 @@ button{
 }
 
 
+
+
 .dishcard{
-  display: flex;
+  display:flex;
   flex-direction: column;
   align-items: center;
   gap: 0.75rem;
@@ -179,4 +181,85 @@ button{
     background-image: url(Assets/istockphoto-515373062-612x612.jpg);
     background-size: cover;
     background-attachment:fixed;
+}
+
+
+
+.Favourite-Cuisines {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;           /* children fill the width, as with .sub-heading fix */
+  padding: var(--grid-paddings);
+}
+
+.cuisine-grid {
+  display: flex;
+  flex-direction: column;         /* one region per row */
+  gap: var(--gap);
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: var(--grid-paddings);
+}
+
+/* each region: label on top, carousel below */
+.items {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;                   /* lets the row scroll instead of stretching the page */
+}
+
+.items > p {
+  padding-inline: 0.5rem;
+  font-size: var(--normal-font);
+  font-family: 'Poppins';
+  font-weight: 500;
+} 
+
+
+/**to fit 5 cards in the window we set width of the grid as 1200 and flex basis of cuisine row as 240px.240*5=1200
+/* ---------- The carousel row ---------- */
+.cuisine {
+  display: flex;
+  flex-direction: row;
+  gap: var(--gap);
+  width: 100%;
+  min-height: 160px;
+  padding: 0.5rem 0.5rem 1rem;
+  background: aliceblue;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.cuisine .dishcard {
+  flex: 0 0 min(240px, 75%);      /* 75% on phones so the next card peeks in */
+  scroll-snap-align: center;
+  max-height: none;
+  background: var(--card-color-cuisine);
+}
+
+.cuisine .dishcard img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.cuisine .dishcard .heading {
+  font-size: 1rem;
+  text-align: center;
+}
+
+/* ---------- Responsiveness ---------- */
+@media (min-width: 768px) {
+  .cuisine .dishcard {
+    flex-basis: 220px;
+  }
+}
+
+@media (max-width: 374px) {
+  .cuisine-grid { gap: 1rem; }
+  .items > p { font-size: 1.25rem; }
 }

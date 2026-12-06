@@ -2,6 +2,7 @@
 //store the api key
 import {api} from "./configAuth.js"
 import { supabase } from "./configAuth.js";
+import { loadCuisine } from "./cuisine.js";
 
 const API=api;
 
@@ -22,7 +23,7 @@ let timer=null;
 let controller=null;
 
 
-async function fetchMeals(url)
+export async function fetchMeals(url)
 {
     
     controller?.abort();                 // cancel the previous request
@@ -97,7 +98,7 @@ async function loadrecommended(){
 }
 
 
-function createCards(meal){
+export function createCards(meal){
     const card=document.createElement('div');
     card.className='dishcard';
 
@@ -148,7 +149,9 @@ input.addEventListener('input', () => {
 
 });
 
-loadrecommended();//show this by default
+loadrecommended();
+ 
+//show this by default
 
 
 /* Form.addEventListener('submit',(e)=>

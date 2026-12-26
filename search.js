@@ -144,8 +144,8 @@ function renderMeal(meals){
 
 
 input.addEventListener('input', () => {
-  clearTimeout(timer);//after every keystroke clear timer
-  timer = setTimeout(() => searchMeals(input.value), 300);
+  clearTimeout(timer); ///after every keystroke clear timer
+  timer = setTimeout(() => searchMeals(input.value), 500);
 
 });
 

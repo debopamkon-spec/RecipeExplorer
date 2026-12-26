@@ -1,9 +1,11 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 
-const SUPABASE_URL='https://yldarikensgpfpsbmusn.supabase.co'
+const SUPABASE_URL=import.meta.env.VITE_SUPABASE_URL;
 
-const PUBLISHABLE_KEY='sb_publishable_1ZnpQCTcbdcJ4dbze6q5ZQ_l1COztFG'
+const PUBLISHABLE_KEY=import.meta.env.VITE_SUPABASE_URL;
+
+const mealKey=import.meta.env.VITE_MEALDB_KEY;
 
 export const supabase=createClient(SUPABASE_URL,PUBLISHABLE_KEY);
 
-export const api="https://www.themealdb.com/api/json/v1/1";
+export const api=`https://www.themealdb.com/api/json/v1/${mealKey}`;
